@@ -1,10 +1,11 @@
 # How this profile is built
 
 The profile page is `README.md` plus two drawings. Both drawings are SVG files
-written by a few hundred lines of JavaScript in this repository. There are no
-dependencies, no images from other services and no JavaScript in the output:
-all motion is CSS inside the SVG, and it switches off for anyone who has asked
-their system for reduced motion.
+written by the JavaScript in this repository. There are no dependencies and no
+third-party widgets. The hero is served from `main` and the skyline from this
+repository's `generated` branch. Neither file contains JavaScript: all motion
+is CSS inside the SVG, and it switches off for anyone who has asked their
+system for reduced motion.
 
 ## The hero
 
@@ -58,8 +59,8 @@ Node.js 20 or newer. Nothing to install.
 | To change | Edit |
 | --- | --- |
 | The words in the hero | `src/content.mjs`, then `npm run build` |
-| Colours | `src/theme.mjs` |
-| The name or its typeface | `scripts/outline-wordmark.mjs` (see the comment at the top) |
+| Colours | `src/theme.mjs`, then `npm run build` |
+| The name or its typeface | `scripts/outline-wordmark.mjs` (see the comment at the top), then `npm run build` |
 | Everything else on the page | `README.md` |
 
 ## Credits

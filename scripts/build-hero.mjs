@@ -7,7 +7,7 @@ import { themes } from '../src/theme.mjs';
 
 const check = process.argv.includes('--check');
 const directory = new URL('../assets/', import.meta.url);
-await mkdir(directory, { recursive: true });
+if (!check) await mkdir(directory, { recursive: true });
 
 let stale = 0;
 for (const theme of Object.values(themes)) {

@@ -29,4 +29,8 @@ jobs:
       - name: Check that the committed hero matches the source
         run: npm run check
       - name: Render the skyline from sample data
-        run: node scripts/build-activity.mjs --from test/fixtures/calendar.json --out dist
+        run: node scripts/build-activity.mjs --from test/fixtures/calendar.json --out dist/sample
+      - name: Render the skyline from the live calendar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/build-activity.mjs --login "$GITHUB_REPOSITORY_OWNER" --out dist/live

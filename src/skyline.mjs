@@ -17,6 +17,7 @@ const MARGIN = 10;
 const WEEKS = 53;
 const FOOTPRINT = 0.74; // share of a cell that a block covers
 const TALLEST = 84; // screen height of the busiest day
+const CAPTION_WIDTH = 440; // room the two caption lines need, from the left edge
 const camera = axon({ yaw: rad(18), pitch: rad(30) });
 
 // One world unit is one day cell. Pick the scale that makes 53 weeks fill the width.
@@ -57,8 +58,6 @@ export function renderSkyline(theme, days, { login = '' } = {}) {
   // Leave room above the row for its tallest block, then place everything.
   const originX = MARGIN - 7 * CELL * camera.uz[0];
   const originY = 12 + Math.max(24, ...blocks.map((block) => block.height - block.y));
-  const rowBottom = Math.max(...blocks.map((block) => block.y), 0) + front[1];
-  const height = Math.ceil(originY + rowBottom + 34);
 
   const tile = points([[0, 0], right, front, left]);
   const column =
@@ -97,7 +96,7 @@ export function renderSkyline(theme, days, { login = '' } = {}) {
     if (month !== lastMonth) starts.push({ week: cell.week, month });
     lastMonth = month;
   }
-  const months = starts
+  const labels = starts
     // A partial month at either end has no room for its name.
     .filter(({ week }, index) => {
       const next = starts[index + 1]?.week ?? WEEKS;
@@ -105,14 +104,25 @@ export function renderSkyline(theme, days, { login = '' } = {}) {
     })
     .map(({ week, month }) => {
       const [x, y] = ground(week, 7.25);
-      return `<text class="mo" x="${num(originX + x)}" y="${num(originY + y + 13)}">${month.slice(0, 3)}</text>`;
+      return { x: originX + x, y: originY + y + 13, text: month.slice(0, 3) };
     });
+  const months = labels.map(
+    ({ x, y, text }) => `<text class="mo" x="${num(x)}" y="${num(y)}">${text}</text>`,
+  );
 
   const headline = `${formatCount(stats.total)} contributions in the last year`;
   const detail = stats.from
     ? `${dayOfMonth(stats.from)} ${monthName(stats.from)} ${stats.from.slice(0, 4)} to ${dayOfMonth(stats.to)} ${monthName(stats.to)} ${stats.to.slice(0, 4)}. One block per day.`
     : 'No activity in this period.';
-  const captionY = height - 34;
+
+  // The caption sits in the empty corner under the row's left end. Size the
+  // drawing from everything in it (tiles and month names), and keep the
+  // caption clear of whatever shares its width, however short the calendar.
+  const footprints = blocks.map((block) => ({ x: originX + block.x + left[0], y: originY + block.y + front[1] }));
+  const drawn = [...footprints, ...labels.map(({ x, y }) => ({ x, y: y + 4 }))];
+  const lowest = (items) => Math.max(originY, ...items.map((item) => item.y));
+  const captionY = Math.max(lowest(drawn), lowest(drawn.filter((item) => item.x < CAPTION_WIDTH)) + 30);
+  const height = Math.ceil(captionY + 34);
 
   const style = [
     `text{font-family:${FONT}}`,
@@ -131,7 +141,7 @@ export function renderSkyline(theme, days, { login = '' } = {}) {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" width="${WIDTH}" height="${height}" role="img" aria-labelledby="t d">` +
     `<title id="t">${esc(`${who} contributions, ${stats.from} to ${stats.to}`)}</title>` +
-    `<desc id="d">${esc(`${headline}. ${detail} One block per day; block height follows the square root of the daily count.`)}</desc>` +
+    `<desc id="d">${esc(`${headline}. ${detail} Block height follows the square root of the daily count.`)}</desc>` +
     `<style>${style}</style>` +
     `<defs><polygon id="tile" class="ti" points="${tile}"/><g id="column">${column}</g>` +
     `<clipPath id="ground"><polygon points="${clip}"/></clipPath></defs>` +

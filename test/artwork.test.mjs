@@ -64,6 +64,24 @@ test('skyline: a 54-week calendar keeps today and counts only what it draws', ()
   assert.ok(svg.includes(`to ${days.at(-1).date}`), 'the title names the latest day');
 });
 
+test('skyline: nothing is drawn outside the picture, however short the calendar', () => {
+  for (const length of [3, 20, 75, 200, 365]) {
+    const svg = renderSkyline(themes.light, sampleYear('2026-01-04', length));
+    const [, , , height] = svg.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+    const texts = [...svg.matchAll(/<text class="(\w+)" x="([\d.]+)" y="([\d.]+)"/g)].map(
+      ([, kind, x, y]) => ({ kind, x: Number(x), y: Number(y) }),
+    );
+    const caption = texts.filter((text) => text.kind === 'hd' || text.kind === 'dt');
+    const months = texts.filter((text) => text.kind === 'mo');
+    assert.equal(caption.length, 2);
+    for (const text of texts) assert.ok(text.y + 4 <= height, `${length} days: text below the edge`);
+    // Month names that share the caption's width sit clear above it.
+    for (const month of months.filter((text) => text.x < 440)) {
+      assert.ok(month.y + 20 <= caption[0].y, `${length} days: caption overlaps ${month.x},${month.y}`);
+    }
+  }
+});
+
 test('skyline: the same calendar always renders the same file', () => {
   const days = sampleYear();
   assert.equal(renderSkyline(themes.dark, days), renderSkyline(themes.dark, days));
