@@ -1,0 +1,3 @@
+* text=auto eol=lf
+assets/*.svg linguist-generated
+src/wordmark.mjs linguist-generated
