@@ -38,6 +38,11 @@ calendar from GitHub's GraphQL API, renders both themes, and force-pushes them
 to the `generated` branch as a single commit. `main` never receives automated
 commits.
 
+The workflow's own token is enough. The calendar it returns is the one any
+visitor sees, so work in private repositories is counted only while "Include
+private contributions on my profile" is switched on in the profile settings.
+The API can trail the profile page by a few contributions on a busy day.
+
 GitHub pauses scheduled workflows in a repository that has had no activity
 for 60 days. If the skyline stops updating, open the Actions tab and enable
 the workflow again.
