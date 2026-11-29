@@ -54,6 +54,16 @@ test('skyline: one block per active day, well-formed in both themes', () => {
   }
 });
 
+test('skyline: a 54-week calendar keeps today and counts only what it draws', () => {
+  const days = sampleYear('2025-11-23', 372); // Sunday start, 54 weeks ending on a Sunday
+  const svg = renderSkyline(themes.dark, days);
+  const drawn = days.slice(7);
+  assert.equal(svg.match(/href="#tile"/g).length, drawn.length);
+  const total = drawn.reduce((sum, day) => sum + day.count, 0).toLocaleString('en-US');
+  assert.ok(svg.includes(`${total} contributions in the last year`));
+  assert.ok(svg.includes(`to ${days.at(-1).date}`), 'the title names the latest day');
+});
+
 test('skyline: the same calendar always renders the same file', () => {
   const days = sampleYear();
   assert.equal(renderSkyline(themes.dark, days), renderSkyline(themes.dark, days));

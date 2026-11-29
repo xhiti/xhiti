@@ -8,7 +8,7 @@
 // lets a block rise by sliding it upwards.
 
 import { axon, rad } from './axon.mjs';
-import { dayOfMonth, layoutWeeks, monthName, summarize } from './calendar.mjs';
+import { dayOfMonth, latestWeeks, layoutWeeks, monthName, summarize } from './calendar.mjs';
 import { esc, num, points } from './svg.mjs';
 import { FONT } from './theme.mjs';
 
@@ -37,8 +37,9 @@ export function blockHeight(count, max) {
 const formatCount = (value) => value.toLocaleString('en-US');
 
 export function renderSkyline(theme, days, { login = '' } = {}) {
-  const cells = layoutWeeks(days).filter((cell) => cell.week < WEEKS);
-  const stats = summarize(days);
+  // Draw, and count, only the weeks that fit.
+  const cells = latestWeeks(layoutWeeks(days), WEEKS);
+  const stats = summarize(cells);
   const max = stats.busiest?.count ?? 0;
 
   // Footprint of one block, relative to its back corner.

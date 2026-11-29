@@ -54,6 +54,19 @@ export function layoutWeeks(days) {
   });
 }
 
+/**
+ * Keep the most recent `count` weeks of a layout and renumber them from 0.
+ * A calendar can span one week more than the chart has room for; when it
+ * does, the oldest week is the one to drop.
+ */
+export function latestWeeks(cells, count) {
+  const last = cells.reduce((max, cell) => Math.max(max, cell.week), -1);
+  const first = Math.max(0, last - count + 1);
+  return cells
+    .filter((cell) => cell.week >= first)
+    .map((cell) => ({ ...cell, week: cell.week - first }));
+}
+
 export function summarize(days) {
   let total = 0;
   let activeDays = 0;

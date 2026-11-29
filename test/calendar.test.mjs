@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { flattenCalendar, layoutWeeks, normalizeDays, summarize } from '../src/calendar.mjs';
+import { flattenCalendar, latestWeeks, layoutWeeks, normalizeDays, summarize } from '../src/calendar.mjs';
 
 test('flattens the GraphQL shape and sorts by date', () => {
   const days = flattenCalendar({
@@ -63,4 +63,21 @@ test('an empty calendar summarises to zeros', () => {
   assert.deepEqual(summarize([]), {
     total: 0, activeDays: 0, longestStreak: 0, busiest: null, from: null, to: null,
   });
+});
+
+test('when the calendar is a week too long, the oldest week goes', () => {
+  const cells = layoutWeeks(
+    normalizeDays([
+      { date: '2026-01-03', count: 1 }, // Saturday, week 0
+      { date: '2026-01-04', count: 2 }, // Sunday, week 1
+      { date: '2026-01-11', count: 3 }, // Sunday, week 2
+    ]),
+  );
+  const kept = latestWeeks(cells, 2);
+  assert.deepEqual(kept.map(({ date, week }) => [date, week]), [
+    ['2026-01-04', 0],
+    ['2026-01-11', 1],
+  ]);
+  assert.deepEqual(latestWeeks(cells, 5), cells);
+  assert.deepEqual(latestWeeks([], 5), []);
 });
