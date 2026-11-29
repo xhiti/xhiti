@@ -1,66 +1,41 @@
-# Mexhit Kurti · Senior Full Stack Engineer 
-### { Senior Software Engineer | Systems Thinker | Product Builder }
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Mexhit Kurti, senior full-stack engineer. An animated diagram follows one request through three layers: interface (React, Next.js, React Native), services (Python with FastAPI, Django and Celery) and data (PostgreSQL, Redis).">
+</picture>
 
-<p align="left">
-  <img src="https://img.shields.io/badge/6+_Years_Experience-0A3F86?style=for-the-badge&logo=expert&logoColor=white" />
-  <img src="https://img.shields.io/badge/Main_Stack-TypeScript_%2F_Python-0A3F86?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Architecture-Clean_%2F_Modular-0A3F86?style=for-the-badge" />
-</p>
+I'm a software engineer at Zeta On and a PhD candidate in computer science at the University of Vienna. I've been shipping production software since 2019: mostly Python services over PostgreSQL, with React, Next.js and React Native in front. I also run what I build, with Docker, GitHub Actions, AWS and Vercel.
 
----
+## Products
 
-## ⚡ Executive Summary
-Senior Full Stack Engineer with a focus on building **scalable backend architectures** and **high-performance frontend systems**. I bridge the gap between engineering discipline and product-driven decisions. Specialist in Python (FastAPI/Django) and the modern JS ecosystem.
+- **[Sphere](https://app.sphere.al)** is an event management platform: real-time ticket sales and analytics, venues, team management for several organisers, a promotions and discount engine, and financial reporting.
+- **[RestaurantsBoost](https://app.restaurantsboost.com)** is a growth platform for restaurants. Websites, orders, reservations, menus and marketing live in one dashboard, with a mobile app for the team during service.
+- **Predixio** is a football analytics platform: calibrated match probabilities from Poisson and Dixon-Coles models, live scores and league hubs across 18 leagues, in English, Albanian and German.
 
-- 🏗️ **Core Philosophy:** Product-first mindset, strong abstractions, and long-term scalability.
-- 🧪 **Current R&D:** Multi-agent AI prompt graphs & Web3 fundamentals.
-- 🌍 **Language Support:** Internationalization (i18n) & Multi-theme (Dark/Light) expert.
+## Open source
 
----
+- **[auto-skeleton](https://github.com/xhiti/auto-skeleton)** measures your rendered React UI and turns it into a matching skeleton loader, so loading states never drift from the real layout. TypeScript, published as [`@xhiti/auto-skeleton`](https://www.npmjs.com/package/@xhiti/auto-skeleton).
+- **[local-ai](https://github.com/xhiti/local-ai)** gives React apps on-device AI through hooks: summarise, translate, transcribe, speak, search and classify, all in a Web Worker with nothing sent to a server. Published as [`@xhiti/local-ai`](https://www.npmjs.com/package/@xhiti/local-ai).
+- **[aquila](https://github.com/xhiti/aquila)** is a proof-of-work cryptocurrency written from scratch: signed transfers, peer-to-peer nodes over HTTP and a React wallet. FastAPI and TypeScript.
+- **[cryptocast.io](https://github.com/xhiti/cryptocast.io)** asks whether an LSTM on one-minute crypto bars beats simple baselines, with an evaluation built to rule out look-ahead leaks.
+- **[albagame-data-warehouse](https://github.com/xhiti/albagame-data-warehouse)** is a Kimball star schema for SQL Server with idempotent T-SQL ETL and data-quality checks, built and tested end to end in CI.
+- **[mars-crater-analysis](https://github.com/xhiti/mars-crater-analysis)** studies how depth relates to diameter and latitude across 384,343 Mars craters, as a tested Python package and CLI.
 
-## 🛠 Digital Factory (Tech Stack)
+## Activity
 
-| Domain | Technologies |
-| :--- | :--- |
-| **Backend & Core** | `Python` `Django` `FastAPI` `Node.js` `Celery` `Go` |
-| **Frontend & Mobile**| `React` `Next.js` `TypeScript` `React Native` `Expo` `shadcn/ui` `Radix UI` |
-| **Data Architecture**| `PostgreSQL` `Redis` `MongoDB` `Data Modeling` `Poisson Models` |
-| **Cloud & DX** | `Docker` `GitHub Actions` `AWS` `Vercel` `CI/CD Pipelines` |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/xhiti/xhiti/generated/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/xhiti/xhiti/generated/activity-light.svg">
+  <img src="https://raw.githubusercontent.com/xhiti/xhiti/generated/activity-light.svg" width="100%" alt="My GitHub contributions over the last year, drawn as a row of buildings: one block per day, taller for busier days.">
+</picture>
 
----
+## Background
 
-## 🚀 Architectural Showcases (Featured Projects)
+- Software Engineer at Zeta On, current
+- Software Engineer at Wow Digital, from 2021: React, Next.js and Django REST Framework for client products, plus the Docker, Nginx and CI/CD behind them
+- Full-stack developer at Morix, 2019 to 2020: Vue.js and SQL
+- Backend developer at New Media, 2019: PHP and SQL
+- PhD candidate in Computer Science, University of Vienna, since 2025
+- MSc (2022) and BSc (2020) in Computer Science, University of Tirana
 
-### ⚽ Football Prediction Platform
-> **Architecture:** FastAPI • Celery • PostgreSQL • ML Integration
-- Engineered an **Async Data Ingestion** engine using API-Football.
-- Implemented **Poisson & Dixon-Coles** statistical models for predictive analytics.
-- Built a real-time live dashboard with background processing for high-volume data streams.
-
-### 🤖 AI Code Review & PR Agent
-> **Architecture:** Multi-agent LLM System • Python • GitHub API
-- Designed a **prompt graph system** for context-aware code analysis.
-- Risk-based analysis engine focusing on repository context learning and caching.
-- Integrated as a SaaS-ready GitHub App.
-
-### 🍽️ Restaurant Discovery Engine
-> **Architecture:** Django REST Framework • PostgreSQL • Geolocation
-- Developed complex **ranking & promotion logic** based on location-aware analytics.
-- Built an API-first architecture serving both web and mobile consumers seamlessly.
-
----
-
-## 🧪 Current Research & Engineering
-```json
-{
-  "learning_path": {
-    "mobile": ["Kotlin", "Flutter", "Dart"],
-    "web3": ["Solidity", "Blockchain Fundamentals"],
-    "ai": ["Autonomous Agents", "Intelligent Automation"]
-  },
-  "operating_principles": [
-    "Clean code over clever code",
-    "Data integrity is non-negotiable",
-    "UI/UX is a functional requirement, not a polish"
-  ]
-}
+<sub>Both drawings on this page are SVG files generated by the code in this repository, with no third-party widgets. The skyline redraws itself once a day. <a href="docs/how-it-works.md">How it works</a>.</sub>

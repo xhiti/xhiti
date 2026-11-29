@@ -1,0 +1,17 @@
+{
+  "name": "xhiti-profile",
+  "version": "2.0.0",
+  "description": "Source for github.com/xhiti: animated SVG artwork generated from code.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-hero.mjs",
+    "check": "node scripts/build-hero.mjs --check",
+    "activity": "node scripts/build-activity.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
